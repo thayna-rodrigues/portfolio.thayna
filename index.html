@@ -62,7 +62,841 @@ nav.scrolled { border-bottom-color: var(--rule); }
 }
 .nav-dot {
   display: inline-flex;
+  align-items: center;<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+<title>LUMOS/MKT — Portfolio Thayná Rodrigues</title>
+<meta name="description" content="Thayná Rodrigues, redatora: blog e SEO/GEO, UX writing, roteiros, páginas de case e social media." />
+<link rel="preconnect" href="https://fonts.cdnfonts.com" />
+<link href="https://fonts.cdnfonts.com/css/aileron" rel="stylesheet" />
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@300;400;600&display=swap">
+<style>
+:root {
+  --bg: #f7f7f7;
+  --ink: #121212;
+  --accent: #121212;
+  --ink-soft: #2e2e2e;
+  --muted: #6b6b6b;
+  --rule: rgba(0, 0, 0, 0.12);
+  color-scheme: light;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; }
+body {
+  font-family: 'Aileron', 'Inter Tight', 'Helvetica Neue', Arial, sans-serif;
+  font-weight: 300;
+  background: var(--bg);
+  color: var(--ink);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  line-height: 1.4;
+  overflow-x: hidden;
+}
+.semibold { font-weight: 600; }
+.dot-accent { color: var(--accent); font-weight: 300; }
+a:focus-visible, button:focus-visible { outline: 2px solid var(--ink); outline-offset: 3px; }
+
+/* ---------- NAV ---------- */
+nav {
+  position: fixed;
+  top: 0; left: 0; right: 0;
+  z-index: 100;
+  padding: calc(24px + env(safe-area-inset-top, 0px)) 48px 24px;
+  display: flex;
+  justify-content: space-between;
   align-items: center;
+  background: rgba(247, 247, 247, 0.85);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border-bottom: 1px solid transparent;
+  transition: border-color 0.3s ease;
+}
+nav.scrolled { border-bottom-color: var(--rule); }
+
+.nav-tag {
+  display: inline-flex;
+  align-items: center;
+  padding: 10px 18px;
+  border: 1px solid var(--ink);
+  border-radius: 10px;
+  font-size: 14px;
+  font-weight: 600;
+  letter-spacing: 0.01em;
+  background: var(--bg);
+  color: var(--ink);
+  text-decoration: none;
+}
+.nav-dot {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 36px;
+  border: 1px solid var(--ink);
+  border-radius: 10px;
+  background: var(--bg);
+  margin-left: 10px;
+}
+.nav-dot::after {
+  content: '';
+  width: 16px; height: 16px;
+  border-radius: 50%;
+  background: var(--accent);
+}
+
+.nav-links { display: flex; gap: 36px; align-items: center; }
+.nav-links a {
+  color: var(--ink);
+  text-decoration: none;
+  font-size: 14px;
+  font-weight: 300;
+  position: relative;
+  transition: opacity 0.2s ease;
+}
+.nav-links a:hover { opacity: 0.5; }
+.nav-links a::after {
+  content: '';
+  position: absolute;
+  bottom: -4px; left: 0;
+  width: 0; height: 1px;
+  background: var(--ink);
+  transition: width 0.3s ease;
+}
+.nav-links a:hover::after { width: 100%; }
+
+@media (max-width: 768px) {
+  nav { padding: calc(18px + env(safe-area-inset-top, 0px)) 24px 18px; }
+  .nav-links { display: none; }
+}
+
+/* ---------- SECTION BASE ---------- */
+section {
+  padding: 80px 80px;
+  position: relative;
+  max-width: 1600px;
+  margin: 0 auto;
+}
+@media (max-width: 1024px) { section { padding: 68px 48px; } }
+@media (max-width: 640px)  { section { padding: 56px 24px; } }
+
+.eyebrow {
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  margin-bottom: 24px;
+  display: inline-block;
+}
+
+/* ---------- HERO ---------- */
+.hero {
+  padding-bottom: 16px;
+  display: grid;
+  grid-template-columns: 1fr;
+  align-items: center;
+  padding-top: 160px;
+}
+.hero-content { min-width: 0; }
+.hero-content .hero-eyebrow {
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  margin-bottom: 32px;
+}
+.hero-content h1 {
+  font-size: clamp(40px, 6vw, 96px);
+  font-weight: 300;
+  line-height: 1.02;
+  letter-spacing: -0.025em;
+  margin-bottom: 40px;
+  white-space: nowrap;
+}
+@media (max-width: 1100px) { .hero-content h1 { white-space: normal; } }
+
+.hero-sub {
+  font-size: clamp(18px, 1.7vw, 24px);
+  font-weight: 300;
+  margin-bottom: 48px;
+  color: var(--ink-soft);
+  line-height: 1.45;
+  white-space: nowrap;
+}
+@media (max-width: 1100px) { .hero-sub { white-space: normal; max-width: 540px; } }
+.hero-sub .semibold { color: var(--ink); }
+
+.cta {
+  display: inline-flex;
+  align-items: center;
+  gap: 14px;
+  padding: 18px 32px;
+  background: var(--ink);
+  color: var(--bg);
+  text-decoration: none;
+  font-size: 16px;
+  font-weight: 600;
+  border-radius: 12px;
+  transition: all 0.3s ease;
+  border: 1px solid var(--ink);
+}
+.cta:hover { background: var(--bg); color: var(--ink); transform: translateY(-2px); }
+.cta .arrow { transition: transform 0.3s ease; }
+.cta:hover .arrow { transform: translateX(4px); }
+
+@media (max-width: 900px) { .hero { padding-top: 130px; padding-bottom: 8px; } }
+
+/* ---------- ABOUT ---------- */
+.about {
+  display: grid;
+  grid-template-columns: 1.2fr 1fr;
+  gap: 80px;
+  align-items: center;
+}
+.about-text h2 {
+  font-size: clamp(40px, 5.2vw, 72px);
+  font-weight: 300;
+  line-height: 1.02;
+  letter-spacing: -0.025em;
+  margin-bottom: 40px;
+}
+.about-text p {
+  font-size: clamp(19px, 1.7vw, 24px);
+  line-height: 1.55;
+  color: var(--ink-soft);
+  max-width: 640px;
+}
+.about-text p + p { margin-top: 24px; }
+.about-text p .semibold { color: var(--ink); }
+
+.about-photo {
+  position: relative;
+  border-radius: 24px;
+  overflow: hidden;
+  aspect-ratio: 4 / 5;
+  max-width: 100%;
+  background: var(--accent);
+  display: grid;
+  place-items: center;
+}
+.about-photo img { width: 100%; height: 100%; object-fit: cover; display: block; }
+
+@media (max-width: 900px) {
+  .about { grid-template-columns: 1fr; gap: 48px; }
+  .about-photo { max-width: 480px; margin: 0 auto; width: 100%; }
+}
+
+/* ---------- SKILLS ---------- */
+.skills h2 {
+  font-size: clamp(40px, 5.2vw, 72px);
+  font-weight: 300;
+  line-height: 1;
+  letter-spacing: -0.025em;
+  margin-bottom: 48px;
+}
+.skills-list { border-top: 1px solid var(--rule); }
+.skill-row {
+  border-bottom: 1px solid var(--rule);
+  padding: 32px 0;
+  display: grid;
+  grid-template-columns: 60px 1fr auto;
+  align-items: center;
+  gap: 24px;
+  cursor: default;
+  transition: padding 0.4s ease;
+  position: relative;
+}
+.skill-row::before {
+  content: '';
+  position: absolute;
+  left: 0; top: 0;
+  width: 0; height: 100%;
+  background: var(--ink);
+  transition: width 0.4s ease;
+  z-index: 0;
+}
+.skill-row:hover { padding-left: 32px; }
+.skill-row:hover::before { width: 4px; background: var(--accent); }
+.skill-num { font-size: 14px; font-weight: 300; color: var(--ink-soft); position: relative; z-index: 1; }
+.skill-name {
+  font-size: clamp(26px, 3vw, 44px);
+  font-weight: 300;
+  letter-spacing: -0.01em;
+  position: relative;
+  z-index: 1;
+  transition: font-weight 0.3s ease;
+  min-width: 0;
+}
+.skill-row:hover .skill-name { font-weight: 600; }
+.skill-dot {
+  width: 12px; height: 12px;
+  border-radius: 50%;
+  border: 1px solid var(--ink);
+  background: transparent;
+  transition: all 0.3s ease;
+  position: relative;
+  z-index: 1;
+}
+.skill-row:hover .skill-dot { background: var(--accent); border-color: var(--accent); }
+@media (max-width: 640px) { .skill-row { grid-template-columns: 44px 1fr auto; gap: 14px; padding: 24px 0; } }
+
+/* ---------- GALLERY ---------- */
+.gallery h2 {
+  font-size: clamp(40px, 5.2vw, 72px);
+  font-weight: 300;
+  line-height: 1;
+  letter-spacing: -0.025em;
+}
+.gallery-intro {
+  font-size: clamp(17px, 1.4vw, 20px);
+  margin-top: 16px;
+  color: var(--ink-soft);
+  margin-bottom: 40px;
+}
+.gallery-tabs { display: flex; gap: 8px; margin-bottom: 48px; flex-wrap: wrap; }
+.tab {
+  padding: 12px 24px;
+  background: transparent;
+  border: 1px solid var(--ink);
+  border-radius: 10px;
+  font-family: inherit;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.25s ease;
+  color: var(--ink);
+}
+.tab.active { background: var(--ink); color: var(--bg); }
+.tab:hover:not(.active) { background: rgba(0, 0, 0, 0.05); }
+
+.gallery-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(280px, 100%), 1fr));
+  gap: 24px;
+}
+.gallery-item {
+  display: block;
+  text-decoration: none;
+  color: inherit;
+  background: var(--ink);
+  border-radius: 16px;
+  overflow: hidden;
+  aspect-ratio: 4 / 5;
+  max-width: 100%;
+  position: relative;
+  transition: transform 0.4s ease;
+}
+.gallery-item:hover { transform: translateY(-6px); }
+
+.gallery-item .thumb {
+  width: 100%; height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: linear-gradient(135deg, #2a2a2a 0%, #121212 100%);
+  position: relative;
+  overflow: hidden;
+}
+.gallery-item .thumb::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(circle at 30% 30%, rgba(255, 255, 255, 0.10), transparent 60%);
+  opacity: 0;
+  transition: opacity 0.4s ease;
+}
+.gallery-item:hover .thumb::before { opacity: 1; }
+.gallery-item .thumb svg { width: 60%; height: auto; opacity: 0.95; }
+.gallery-item .kicker {
+  position: absolute;
+  top: 20px; left: 20px; right: 20px;
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: rgba(247, 247, 247, 0.6);
+  z-index: 2;
+}
+
+.gallery-item .meta {
+  position: absolute;
+  left: 20px; right: 20px;
+  bottom: 20px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  color: var(--bg);
+  z-index: 2;
+}
+.gallery-item .meta .type { font-size: 12px; font-weight: 600; letter-spacing: 0.16em; text-transform: uppercase; }
+.gallery-item .meta .open {
+  width: 36px; height: 36px;
+  border: 1px solid rgba(247, 247, 247, 0.4);
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.3s ease;
+}
+.gallery-item:hover .meta .open { background: var(--bg); border-color: var(--bg); color: var(--ink); }
+
+.gallery-item.article .thumb { background: var(--bg); border: 1px solid var(--rule); border-radius: 16px; }
+.gallery-item.article .meta { color: var(--ink); }
+.gallery-item.article .meta .open { border-color: var(--ink); }
+.gallery-item.article:hover .meta .open { background: var(--ink); border-color: var(--ink); color: var(--bg); }
+.gallery-item.article .article-preview {
+  padding: 32px 32px 80px;
+  width: 100%;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 20px;
+}
+.gallery-item.article .article-title { font-size: 18px; font-weight: 600; line-height: 1.3; color: var(--ink); }
+.gallery-item.article .article-tag {
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--accent);
+}
+.gallery-item.article .article-result {
+  font-size: 15px;
+  line-height: 1.45;
+  color: var(--ink-soft);
+  border-left: 2px solid var(--accent);
+  padding-left: 12px;
+}
+
+.hidden { display: none !important; }
+
+/* ---------- CLIENTS MARQUEE ---------- */
+.clients {
+  padding: 72px 0;
+  overflow: hidden;
+  border-top: 1px solid var(--rule);
+  border-bottom: 1px solid var(--rule);
+}
+.clients-label {
+  text-align: center;
+  font-size: clamp(32px, 4vw, 56px);
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  text-transform: uppercase;
+  margin-bottom: 48px;
+  color: var(--ink);
+  line-height: 1;
+}
+.marquee { display: flex; width: 100%; overflow: hidden; }
+.marquee-track {
+  display: flex;
+  gap: 100px;
+  align-items: center;
+  animation: marquee 45s linear infinite;
+  padding-right: 100px;
+  flex-shrink: 0;
+}
+.marquee:hover .marquee-track { animation-play-state: paused; }
+@keyframes marquee { from { transform: translateX(0); } to { transform: translateX(-50%); } }
+.client-logo {
+  flex-shrink: 0;
+  height: 44px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: clamp(20px, 2vw, 26px);
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  color: var(--ink);
+  opacity: 0.7;
+  transition: opacity 0.3s ease;
+  white-space: nowrap;
+}
+.client-logo:hover { opacity: 1; }
+.client-logo .accent { color: var(--accent); }
+
+/* ---------- TESTIMONIALS ---------- */
+.testimonials h2 {
+  font-size: clamp(40px, 5.2vw, 72px);
+  font-weight: 300;
+  line-height: 1;
+  letter-spacing: -0.025em;
+  margin-bottom: 56px;
+}
+.testi-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(320px, 100%), 1fr));
+  gap: 64px 48px;
+}
+.testi-card {
+  display: flex;
+  flex-direction: column;
+  position: relative;
+  padding-top: 32px;
+  border-top: 1px solid var(--ink);
+}
+.testi-card .sig-label {
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--accent);
+  margin-bottom: 28px;
+  display: inline-block;
+}
+.testi-card .quote {
+  font-size: clamp(24px, 2.4vw, 32px);
+  font-weight: 300;
+  line-height: 1.15;
+  letter-spacing: -0.02em;
+  margin-bottom: 28px;
+  color: var(--ink);
+}
+.testi-card .detail { font-size: 16px; font-weight: 300; line-height: 1.6; color: var(--ink-soft); }
+
+/* ---------- FINAL CTA ---------- */
+.final-cta { padding: 96px 80px 80px; }
+@media (max-width: 1024px) { .final-cta { padding: 80px 48px 64px; } }
+@media (max-width: 640px)  { .final-cta { padding: 64px 24px 48px; } }
+.final-cta h2 {
+  font-size: clamp(40px, 6.4vw, 96px);
+  font-weight: 300;
+  line-height: 1.05;
+  letter-spacing: -0.025em;
+  margin-bottom: 56px;
+  max-width: 1200px;
+}
+.final-cta .sub-line { font-size: clamp(15px, 1.2vw, 17px); font-weight: 300; color: var(--ink); }
+.final-cta .sub-line a {
+  color: var(--accent);
+  text-decoration: underline;
+  text-underline-offset: 4px;
+  font-weight: 600;
+  transition: opacity 0.2s ease;
+}
+.final-cta .sub-line a:hover { opacity: 0.7; }
+
+/* ---------- FOOTER ---------- */
+footer { max-width: 1600px; margin: 0 auto; padding: 0 80px 60px; }
+@media (max-width: 1024px) { footer { padding: 0 48px 48px; } }
+@media (max-width: 640px)  { footer { padding: 0 24px 40px; } }
+.footer-divider { width: 100%; height: 1px; background: var(--rule); margin-bottom: 48px; }
+.footer-content { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 24px; }
+.social-icons { display: flex; gap: 20px; align-items: center; }
+.social-icons a {
+  width: 40px; height: 40px;
+  display: flex; align-items: center; justify-content: center;
+  color: var(--ink);
+  transition: all 0.3s ease;
+  border-radius: 50%;
+}
+.social-icons a:hover { opacity: 0.5; transform: translateY(-3px); }
+.social-icons a svg { width: 22px; height: 22px; }
+.footer-copy { font-size: 13px; color: var(--ink-soft); display: flex; align-items: center; gap: 24px; flex-wrap: wrap; }
+.footer-copy .pulse { display: inline-flex; align-items: center; gap: 8px; }
+.footer-copy .pulse::before {
+  content: '';
+  width: 8px; height: 8px;
+  border-radius: 50%;
+  background: var(--accent);
+  animation: pulse 2s ease-in-out infinite;
+}
+@keyframes pulse { 0%, 100% { opacity: 1; transform: scale(1); } 50% { opacity: 0.5; transform: scale(0.8); } }
+
+/* ---------- REVEAL ---------- */
+.reveal { opacity: 0; transform: translateY(24px); transition: opacity 0.8s ease, transform 0.8s ease; }
+.reveal.in-view { opacity: 1; transform: translateY(0); }
+.no-io .reveal { opacity: 1; transform: none; }
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .reveal { opacity: 1; transform: none; transition: none; }
+  .marquee-track, .footer-copy .pulse::before { animation: none; }
+}
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav id="nav">
+  <div style="display: flex; align-items: center;">
+    <a class="nav-tag" href="#top">LUMOS:\Creative</a>
+    <div class="nav-dot"></div>
+  </div>
+  <div class="nav-links">
+    <a href="#about">Sobre</a>
+    <a href="#skills">Serviços</a>
+    <a href="#gallery">Trabalhos</a>
+    <a href="#testimonials">Depoimentos</a>
+    <a href="#contact">Contato</a>
+  </div>
+</nav>
+
+<!-- DOBRA 1 — HERO -->
+<section class="hero" id="top">
+  <div class="hero-content">
+    <div class="hero-eyebrow">Redação &amp; Conteúdo</div>
+    <h1>Oie, eu sou a <span class="semibold">Thayná</span><span class="dot-accent">.</span></h1>
+    <p class="hero-sub">
+      Escrevo textos que contam <span class="semibold">histórias</span>
+      (e que <span class="semibold">convertem</span>).
+    </p>
+    <a href="#contact" class="cta">Bora conversar? <span class="arrow">→</span></a>
+  </div>
+</section>
+
+<!-- DOBRA 2 — ABOUT -->
+<section class="about reveal" id="about">
+  <div class="about-text">
+    <div class="eyebrow">01 / Sobre</div>
+    <h2>Sobre <span class="semibold">Thayná<br>Rodrigues</span></h2>
+    <p>
+      Sou formada em <span class="semibold">Marketing</span> e em <span class="semibold">Publicidade e Propaganda</span>, com especialização em <span class="semibold">Comunicação e Publicidade</span>. Trabalho há cerca de <span class="semibold">5 anos com marketing digital</span> em agências e empresas de diversos segmentos.
+    </p>
+  </div>
+  <div class="about-photo" id="aboutPhoto">
+    <img src="thayna.png" alt="Thayná Rodrigues">
+  </div>
+</section>
+
+<!-- DOBRA 3 — SKILLS -->
+<section class="skills reveal" id="skills">
+  <div class="eyebrow">02 / Serviços</div>
+  <h2>Trabalho <span class="semibold">com</span><span class="dot-accent">:</span></h2>
+  <div class="skills-list">
+    <div class="skill-row"><span class="skill-num">/ 01</span><span class="skill-name">Redação para Blog</span><span class="skill-dot"></span></div>
+    <div class="skill-row"><span class="skill-num">/ 02</span><span class="skill-name">SEO/GEO</span><span class="skill-dot"></span></div>
+    <div class="skill-row"><span class="skill-num">/ 03</span><span class="skill-name">UX Writing</span><span class="skill-dot"></span></div>
+    <div class="skill-row"><span class="skill-num">/ 04</span><span class="skill-name">Roteiros para Vídeo</span><span class="skill-dot"></span></div>
+    <div class="skill-row"><span class="skill-num">/ 05</span><span class="skill-name">Legendas e Social Media</span><span class="skill-dot"></span></div>
+    <div class="skill-row"><span class="skill-num">/ 06</span><span class="skill-name">Páginas de Case e Landing Pages</span><span class="skill-dot"></span></div>
+    <div class="skill-row"><span class="skill-num">/ 07</span><span class="skill-name">Estratégia de Conteúdo</span><span class="skill-dot"></span></div>
+  </div>
+</section>
+
+<!-- DOBRA 4 — GALLERY -->
+<section class="gallery reveal" id="gallery">
+  <div class="eyebrow">03 / Portfolio</div>
+  <h2>Galeria de <span class="semibold">Trabalhos</span><span class="dot-accent">.</span></h2>
+  <p class="gallery-intro">Aqui estão alguns dos textos que escrevi.</p>
+
+  <div class="gallery-tabs">
+    <button type="button" class="tab active" data-filter="script">Roteiros</button>
+    <button type="button" class="tab" data-filter="case">Cases</button>
+    <button type="button" class="tab" data-filter="article">Artigos</button>
+    <button type="button" class="tab" data-filter="social">Social</button>
+  </div>
+
+  <div class="gallery-grid" id="galleryGrid">
+    <!-- Roteiros: Campanha [IA]GORA -->
+    <a href="https://www.instagram.com/p/DbqdYZMMesB/" target="_blank" rel="noopener" class="gallery-item" data-cat="script">
+      <span class="kicker">[IA]GORA · Opa! Suite</span>
+      <div class="thumb"><svg viewBox="0 0 100 100" fill="none"><circle cx="50" cy="50" r="32" stroke="#f7f7f7" stroke-width="1.5"/><path d="M44 38 L62 50 L44 62 Z" fill="#f7f7f7"/></svg></div>
+      <div class="meta"><span class="type">Roteiro · EP 01</span><span class="open">→</span></div>
+    </a>
+    <a href="https://www.instagram.com/p/Db--p07jTZg/" target="_blank" rel="noopener" class="gallery-item" data-cat="script">
+      <span class="kicker">[IA]GORA · Opa! Suite</span>
+      <div class="thumb"><svg viewBox="0 0 100 100" fill="none"><circle cx="50" cy="50" r="32" stroke="#f7f7f7" stroke-width="1.5"/><path d="M44 38 L62 50 L44 62 Z" fill="#f7f7f7"/></svg></div>
+      <div class="meta"><span class="type">Roteiro · EP 02</span><span class="open">→</span></div>
+    </a>
+    <a href="https://www.instagram.com/p/DcQ9L-SgVBO/" target="_blank" rel="noopener" class="gallery-item" data-cat="script">
+      <span class="kicker">[IA]GORA · Opa! Suite</span>
+      <div class="thumb"><svg viewBox="0 0 100 100" fill="none"><circle cx="50" cy="50" r="32" stroke="#f7f7f7" stroke-width="1.5"/><path d="M44 38 L62 50 L44 62 Z" fill="#f7f7f7"/></svg></div>
+      <div class="meta"><span class="type">Roteiro · EP 03</span><span class="open">→</span></div>
+    </a>
+
+    <!-- Cases: Opa! Suite -->
+    <a href="https://www.opasuite.com.br/cases/provale" target="_blank" rel="noopener" class="gallery-item article" data-cat="case">
+      <div class="thumb"><div class="article-preview"><span class="article-tag">/ Case 01 · Provale Telecom</span><span class="article-title">Resolva mais da metade dos atendimentos no WhatsApp com IA</span><span class="article-result">56% dos atendimentos resolvidos 100% por IA em 2 meses</span></div></div>
+      <div class="meta"><span class="type">Landing Page</span><span class="open">→</span></div>
+    </a>
+    <a href="https://www.opasuite.com.br/cases/prevencao-vacinas" target="_blank" rel="noopener" class="gallery-item article" data-cat="case">
+      <div class="thumb"><div class="article-preview"><span class="article-tag">/ Case 02 · Prevenção Vacinas</span><span class="article-title">Atenda na hora no WhatsApp com IA, até fora do horário</span><span class="article-result">Mais de 3,8 mil atendimentos triados por IA em 3 meses</span></div></div>
+      <div class="meta"><span class="type">Landing Page</span><span class="open">→</span></div>
+    </a>
+    <a href="https://www.opasuite.com.br/cases" target="_blank" rel="noopener" class="gallery-item article" data-cat="case">
+      <div class="thumb"><div class="article-preview"><span class="article-tag">/ Opa! Suite</span><span class="article-title">Página de Cases de Sucesso</span><span class="article-result">Títulos, resumos e chamadas de todos os cases</span></div></div>
+      <div class="meta"><span class="type">Página</span><span class="open">→</span></div>
+    </a>
+
+    <!-- Artigos -->
+    <a href="https://www.opasuite.com.br/blog/como-um-provedor-reduziu-a-carga-do-atendimento-com-um-agente-de-ia" target="_blank" rel="noopener" class="gallery-item article" data-cat="article">
+      <div class="thumb"><div class="article-preview"><span class="article-tag">/ Artigo 01 · Opa! Suite</span><span class="article-title">Como um provedor reduziu a carga do atendimento com um agente de IA</span></div></div>
+      <div class="meta"><span class="type">Blog Post</span><span class="open">→</span></div>
+    </a>
+    <a href="https://www.opasuite.com.br/blog/como-fazer-a-transicao-da-ia-para-o-humano" target="_blank" rel="noopener" class="gallery-item article" data-cat="article">
+      <div class="thumb"><div class="article-preview"><span class="article-tag">/ Artigo 02 · Opa! Suite</span><span class="article-title">Como fazer a transição da IA para o atendimento humano sem atrito</span></div></div>
+      <div class="meta"><span class="type">Blog Post</span><span class="open">→</span></div>
+    </a>
+    <a href="https://www.opasuite.com.br/blog/como-a-ia-resolve-os-3-maiores-problemas-do-atendimento" target="_blank" rel="noopener" class="gallery-item article" data-cat="article">
+      <div class="thumb"><div class="article-preview"><span class="article-tag">/ Artigo 03 · Opa! Suite</span><span class="article-title">Como a IA resolve os 3 maiores problemas do atendimento</span></div></div>
+      <div class="meta"><span class="type">Blog Post</span><span class="open">→</span></div>
+    </a>
+    <a href="https://www.opasuite.com.br/blog/ia-no-atendimento-empresas-brasileiras" target="_blank" rel="noopener" class="gallery-item article" data-cat="article">
+      <div class="thumb"><div class="article-preview"><span class="article-tag">/ Artigo 04 · Opa! Suite</span><span class="article-title">IA no atendimento: como a inteligência artificial está mudando as empresas brasileiras</span></div></div>
+      <div class="meta"><span class="type">Blog Post</span><span class="open">→</span></div>
+    </a>
+    <a href="https://www.opasuite.com.br/blog/3-problemas-que-travam-o-atendimento-de-provedores" target="_blank" rel="noopener" class="gallery-item article" data-cat="article">
+      <div class="thumb"><div class="article-preview"><span class="article-tag">/ Artigo 05 · Opa! Suite</span><span class="article-title">3 problemas que travam o atendimento de provedores</span></div></div>
+      <div class="meta"><span class="type">Blog Post</span><span class="open">→</span></div>
+    </a>
+    <a href="https://blog.grupoestudamaisbrasil.com.br/golden-hour-tempo-de-atendimento-pre-hospitalar-e-mortalidade-em-vitimas-de-trauma/" target="_blank" rel="noopener" class="gallery-item article" data-cat="article">
+      <div class="thumb"><div class="article-preview"><span class="article-tag">/ Artigo 06 · Estuda+ Brasil</span><span class="article-title">Golden Hour: tempo de atendimento pré-hospitalar e mortalidade em vítimas de trauma</span></div></div>
+      <div class="meta"><span class="type">Blog Post</span><span class="open">→</span></div>
+    </a>
+    <a href="https://blog.grupoestudamaisbrasil.com.br/escala-de-coma-de-glasgow-descomplicada-entendendo-a-avaliacao-neurologica-crucial-para-socorristas/" target="_blank" rel="noopener" class="gallery-item article" data-cat="article">
+      <div class="thumb"><div class="article-preview"><span class="article-tag">/ Artigo 07 · Estuda+ Brasil</span><span class="article-title">Escala de Coma de Glasgow descomplicada: avaliação neurológica para socorristas</span></div></div>
+      <div class="meta"><span class="type">Blog Post</span><span class="open">→</span></div>
+    </a>
+    <a href="https://blog.grupoestudamaisbrasil.com.br/primeiros-socorros-em-casos-de-incendios/" target="_blank" rel="noopener" class="gallery-item article" data-cat="article">
+      <div class="thumb"><div class="article-preview"><span class="article-tag">/ Artigo 08 · Estuda+ Brasil</span><span class="article-title">Primeiros socorros em casos de incêndios</span></div></div>
+      <div class="meta"><span class="type">Blog Post</span><span class="open">→</span></div>
+    </a>
+
+    <!-- Social: LUMOS/AD -->
+    <a href="https://www.instagram.com/p/CuaIs3ZrlQm/" target="_blank" rel="noopener" class="gallery-item" data-cat="social">
+      <div class="thumb"><svg viewBox="0 0 100 100" fill="none"><circle cx="50" cy="50" r="32" stroke="#f7f7f7" stroke-width="1.5"/><path d="M44 38 L62 50 L44 62 Z" fill="#f7f7f7"/></svg></div>
+      <div class="meta"><span class="type">Reel · 01</span><span class="open">→</span></div>
+    </a>
+    <a href="https://www.instagram.com/p/CvcS7UMtjDj/" target="_blank" rel="noopener" class="gallery-item" data-cat="social">
+      <div class="thumb"><svg viewBox="0 0 100 100" fill="none"><circle cx="50" cy="50" r="32" stroke="#f7f7f7" stroke-width="1.5"/><path d="M44 38 L62 50 L44 62 Z" fill="#f7f7f7"/></svg></div>
+      <div class="meta"><span class="type">Reel · 02</span><span class="open">→</span></div>
+    </a>
+    <a href="https://www.instagram.com/p/CwPyxgqKaSE/" target="_blank" rel="noopener" class="gallery-item" data-cat="social">
+      <div class="thumb"><svg viewBox="0 0 100 100" fill="none"><circle cx="50" cy="50" r="32" stroke="#f7f7f7" stroke-width="1.5"/><path d="M44 38 L62 50 L44 62 Z" fill="#f7f7f7"/></svg></div>
+      <div class="meta"><span class="type">Reel · 03</span><span class="open">→</span></div>
+    </a>
+    <a href="https://www.instagram.com/p/CumOYGcJnc1/" target="_blank" rel="noopener" class="gallery-item" data-cat="social">
+      <div class="thumb"><svg viewBox="0 0 100 100" fill="none"><circle cx="50" cy="50" r="32" stroke="#f7f7f7" stroke-width="1.5"/><path d="M44 38 L62 50 L44 62 Z" fill="#f7f7f7"/></svg></div>
+      <div class="meta"><span class="type">Reel · 04</span><span class="open">→</span></div>
+    </a>
+    <a href="https://www.instagram.com/p/C4LxVABOtqZ/" target="_blank" rel="noopener" class="gallery-item" data-cat="social">
+      <div class="thumb"><svg viewBox="0 0 100 100" fill="none"><rect x="22" y="22" width="56" height="56" rx="8" stroke="#f7f7f7" stroke-width="1.5"/><circle cx="38" cy="38" r="6" fill="#f7f7f7"/><path d="M24 70 L44 50 L60 64 L76 50" stroke="#f7f7f7" stroke-width="1.5"/></svg></div>
+      <div class="meta"><span class="type">Criativo · 01</span><span class="open">→</span></div>
+    </a>
+    <a href="https://www.instagram.com/lumos.ad/" target="_blank" rel="noopener" class="gallery-item" data-cat="social">
+      <div class="thumb"><svg viewBox="0 0 100 100" fill="none"><rect x="22" y="22" width="56" height="56" rx="8" stroke="#f7f7f7" stroke-width="1.5"/><circle cx="38" cy="38" r="6" fill="#f7f7f7"/><path d="M24 70 L44 50 L60 64 L76 50" stroke="#f7f7f7" stroke-width="1.5"/></svg></div>
+      <div class="meta"><span class="type">Criativo · 02</span><span class="open">→</span></div>
+    </a>
+    <a href="https://www.instagram.com/p/C4YcLKfpnp4/" target="_blank" rel="noopener" class="gallery-item" data-cat="social">
+      <div class="thumb"><svg viewBox="0 0 100 100" fill="none"><rect x="22" y="22" width="56" height="56" rx="8" stroke="#f7f7f7" stroke-width="1.5"/><circle cx="38" cy="38" r="6" fill="#f7f7f7"/><path d="M24 70 L44 50 L60 64 L76 50" stroke="#f7f7f7" stroke-width="1.5"/></svg></div>
+      <div class="meta"><span class="type">Criativo · 03</span><span class="open">→</span></div>
+    </a>
+    <a href="https://www.instagram.com/p/DVY2XM4Ef7U/" target="_blank" rel="noopener" class="gallery-item" data-cat="social">
+      <div class="thumb"><svg viewBox="0 0 100 100" fill="none"><rect x="22" y="22" width="56" height="56" rx="8" stroke="#f7f7f7" stroke-width="1.5"/><circle cx="38" cy="38" r="6" fill="#f7f7f7"/><path d="M24 70 L44 50 L60 64 L76 50" stroke="#f7f7f7" stroke-width="1.5"/></svg></div>
+      <div class="meta"><span class="type">Criativo · 04</span><span class="open">→</span></div>
+    </a>
+  </div>
+</section>
+
+<!-- CLIENTES -->
+<div class="clients reveal">
+  <div class="clients-label">Clientes</div>
+  <div class="marquee">
+    <div class="marquee-track" id="marqueeTrack">
+      <div class="client-logo">OPA! SUITE</div>
+      <div class="client-logo">IXC SOFT</div>
+      <div class="client-logo">OMNIA<span class="accent">/</span>CLOTHING</div>
+      <div class="client-logo">ESTUDA<span class="accent">+</span>BRASIL</div>
+      <div class="client-logo">VIA<span class="accent">/</span>GROUP</div>
+      <div class="client-logo">KARIZODA<span class="accent">.</span></div>
+      <div class="client-logo">LUMOS<span class="accent">/</span>AD</div>
+    </div>
+  </div>
+</div>
+
+<!-- DOBRA 5 — TESTIMONIALS -->
+<section class="testimonials reveal" id="testimonials">
+  <div class="eyebrow">04 / Depoimentos</div>
+  <h2>Depoimentos e <span class="semibold">recomendações</span><span class="dot-accent">.</span></h2>
+  <div class="testi-grid">
+    <div class="testi-card">
+      <span class="sig-label">Depoimento · 01</span>
+      <p class="quote">Tive a oportunidade de trabalhar com Thayná e foi uma experiência <span class="semibold">excelente</span>.</p>
+      <p class="detail">Desde o início demonstrou curiosidade, responsabilidade e criatividade, contribuindo em diversos projetos e evoluindo rapidamente em cada entrega.</p>
+    </div>
+    <div class="testi-card">
+      <span class="sig-label">Depoimento · 02</span>
+      <p class="quote">Thayná é uma profissional <span class="semibold">talentosa, criativa e colaborativa</span>.</p>
+      <p class="detail">Tem um olhar estratégico para o design e o marketing, sempre disposta a ouvir e contribuir com ideias que elevam o padrão dos projetos. Trabalhar com ela é garantia de qualidade e parceria genuína.</p>
+    </div>
+    <div class="testi-card">
+      <span class="sig-label">Depoimento · 03</span>
+      <p class="quote">Profissional <span class="semibold">curiosa, dedicada</span> e genuinamente humana.</p>
+      <p class="detail">Busca compreender profundamente os desafios e se compromete não só em cumprir prazos, mas em superar expectativas — unindo sensibilidade e excelência em tudo o que faz.</p>
+    </div>
+  </div>
+</section>
+
+<!-- DOBRA 6 — FINAL CTA -->
+<section class="final-cta reveal" id="contact">
+  <h2>Sua marca tem uma história, e minha missão é compartilhá-la com o <span class="semibold">mundo<span class="dot-accent">.</span></span></h2>
+  <p class="sub-line">Para ver mais do meu trabalho, visite o meu <a href="https://www.linkedin.com/in/thaynchd/" target="_blank" rel="noopener">LinkedIn</a>.</p>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-divider"></div>
+  <div class="footer-content">
+    <div class="social-icons">
+      <a href="https://api.whatsapp.com/send?phone=554699081124" target="_blank" rel="noopener" aria-label="WhatsApp">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg>
+      </a>
+      <a href="https://www.instagram.com/lumos.ad/" target="_blank" rel="noopener" aria-label="Instagram">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/></svg>
+      </a>
+      <a href="https://www.linkedin.com/in/thaynchd/" target="_blank" rel="noopener" aria-label="LinkedIn">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"/><rect x="2" y="9" width="4" height="12"/><circle cx="4" cy="4" r="2"/></svg>
+      </a>
+      <a href="https://www.behance.net/thaynrodrigu" target="_blank" rel="noopener" aria-label="Behance">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M2 6h6.5a3 3 0 0 1 0 6H2zM2 12h7a3 3 0 0 1 0 6H2zM14 13h8a4 4 0 0 0-8 0v2a4 4 0 0 0 7.5 2"/><line x1="15" y1="6" x2="21" y2="6"/></svg>
+      </a>
+    </div>
+    <div class="footer-copy"><span class="pulse">Disponível para novos projetos</span></div>
+  </div>
+</footer>
+
+<script>
+  const nav = document.getElementById('nav');
+  window.addEventListener('scroll', () => { nav.classList.toggle('scrolled', window.scrollY > 20); });
+
+  if ('IntersectionObserver' in window) {
+    const io = new IntersectionObserver((entries) => {
+      entries.forEach(e => {
+        if (e.isIntersecting) { e.target.classList.add('in-view'); io.unobserve(e.target); }
+      });
+    }, { threshold: 0.12 });
+    document.querySelectorAll('.reveal').forEach(el => io.observe(el));
+  } else {
+    document.documentElement.classList.add('no-io');
+  }
+
+  const tabs = document.querySelectorAll('.tab');
+  const items = document.querySelectorAll('.gallery-item');
+  function applyFilter(filter) {
+    items.forEach(item => item.classList.toggle('hidden', item.dataset.cat !== filter));
+  }
+  applyFilter('script');
+  tabs.forEach(tab => {
+    tab.addEventListener('click', () => {
+      tabs.forEach(t => t.classList.remove('active'));
+      tab.classList.add('active');
+      applyFilter(tab.dataset.filter);
+    });
+  });
+
+  const track = document.getElementById('marqueeTrack');
+  const originalHTML = track.innerHTML;
+  track.innerHTML = originalHTML + originalHTML + originalHTML + originalHTML;
+</script>
+
+</body>
+</html
   justify-content: center;
   width: 44px;
   height: 36px;
